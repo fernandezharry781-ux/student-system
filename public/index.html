@@ -9,10 +9,11 @@
 <body>
   <header class="site-header">
     <nav class="nav">
-      <div class="brand">Student System</div>
+      <div class="brand">SRMS Dashboard</div>
 
       <div class="nav-actions">
-        <input id="searchInput" type="search" placeholder="Search by name..." />
+        <input id="searchInput" type="search" placeholder="Search student..." />
+
         <select id="courseFilter">
           <option value="">All Courses</option>
           <option value="BSIT">BSIT</option>
@@ -20,80 +21,136 @@
           <option value="BSBA">BSBA</option>
           <option value="BSIS">BSIS</option>
           <option value="BSE">BSE</option>
-
         </select>
-        <button id="clearBtn" type="button">Clear</button>
+
+        <button id="clearBtn" type="button">Reset</button>
       </div>
     </nav>
   </header>
 
   <main class="container">
-    <section class="card">
-      <h2 id="formTitle">Add Student</h2>
+    <section class="dashboard-card">
+      <div class="dashboard-box total-box">
+        <p class="dashboard-label">TOTAL STUDENTS</p>
+        <h1 id="totalStudents">0</h1>
+        <span class="dashboard-sub">Currently Enrolled</span>
+      </div>
 
-      <form id="studentForm">
-        <div class="grid">
-          <div class="field">
-            <label>Student Number</label>
-            <input id="studentNumber" type="text" placeholder="e.g. 2024001" required />
-          </div>
-
-          <div class="field">
-            <label>First Name</label>
-            <input id="firstName" type="text" placeholder="e.g. Juan" required />
-          </div>
-
-          <div class="field">
-            <label>Last Name</label>
-            <input id="lastName" type="text" placeholder="e.g. Dela Cruz" required />
-          </div>
-
-          <div class="field">
-            <label>Course</label>
-            <input id="course" type="text" placeholder="e.g. BSIT" required />
-          </div>
-
-          <div class="field">
-            <label>Year Level</label>
-            <input id="yearLevel" type="number" min="1" placeholder="e.g. 3" required />
+      <div class="dashboard-box">
+        <div class="circle">
+          <div class="circle-inner">C</div>
+        </div>
+        <div class="dashboard-list">
+          <h3>By Course</h3>
+          <div id="courseSummary">
+            <p>BSIT <span>0</span></p>
+            <p>BSCS <span>0</span></p>
+            <p>BSBA <span>0</span></p>
+            <p>BSIS <span>0</span></p>
+            <p>BSE <span>0</span></p>
           </div>
         </div>
+      </div>
 
-        <div class="form-actions">
-          <button id="submitBtn" type="submit">Save</button>
-          <button id="cancelEditBtn" type="button" class="secondary hidden">Cancel Edit</button>
+      <div class="dashboard-box">
+        <div class="circle">
+          <div class="circle-inner">Y</div>
         </div>
-
-        <p id="statusMsg" class="status"></p>
-      </form>
+        <div class="dashboard-list">
+          <h3>By Year Level</h3>
+          <div id="yearSummary">
+            <p>1st Year <span>0</span></p>
+            <p>2nd Year <span>0</span></p>
+            <p>3rd Year <span>0</span></p>
+            <p>4th Year <span>0</span></p>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="card">
-      <h2>Students</h2>
+    <section class="content-grid">
+      <section class="card form-card">
+        <div class="card-header">
+          <h2 id="formTitle">Add Student</h2>
+        </div>
 
-      <div class="table-wrap">
-        <table class="table">
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Student #</th>
-              <th>Name</th>
-              <th>Course</th>
-              <th>Year</th>
-              <th>Created</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody id="studentsBody">
-            <!-- rendered by JS -->
-          </tbody>
-        </table>
-      </div>
+        <form id="studentForm">
+          <div class="grid">
+            <div class="field">
+              <label for="studentNumber">Student Number</label>
+              <input id="studentNumber" type="text" placeholder="Enter student number" required />
+            </div>
+
+            <div class="field">
+              <label for="firstName">First Name</label>
+              <input id="firstName" type="text" placeholder="Enter first name" required />
+            </div>
+
+            <div class="field">
+              <label for="lastName">Last Name</label>
+              <input id="lastName" type="text" placeholder="Enter last name" required />
+            </div>
+
+            <div class="field">
+              <label for="course">Course</label>
+              <select id="course" required>
+                <option value="">Select Course</option>
+                <option value="BSIT">BSIT</option>
+                <option value="BSCS">BSCS</option>
+                <option value="BSBA">BSBA</option>
+                <option value="BSIS">BSIS</option>
+                <option value="BSE">BSE</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="yearLevel">Year Level</label>
+              <select id="yearLevel" required>
+                <option value="">Select Year</option>
+                <option value="1">1st Year</option>
+                <option value="2">2nd Year</option>
+                <option value="3">3rd Year</option>
+                <option value="4">4th Year</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button id="submitBtn" type="submit">Save Record</button>
+            <button id="cancelEditBtn" type="button" class="secondary hidden">Cancel Edit</button>
+          </div>
+
+          <p id="statusMsg" class="status"></p>
+        </form>
+      </section>
+
+      <section class="card table-card">
+        <div class="card-header">
+          <h2>Student Records</h2>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Student #</th>
+                <th>Full Name</th>
+                <th>Course</th>
+                <th>Year</th>
+                <th>Date Added</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="studentsBody"></tbody>
+          </table>
+        </div>
+      </section>
     </section>
   </main>
 
   <footer class="site-footer">
-    <small>IT323 Student Record Management System</small>
+    <small>Student Record Management System | IT323</small>
   </footer>
 
   <script src="js/script.js"></script>
